@@ -37,14 +37,12 @@ FEATURED = [
      "ring": ([1.0], "14", "SQL queries")},  # count from the repo README
 ]
 
-# Full-width spotlight card above the project grid. Facts come from the
-# humanize README (three modes: rewrite, write, review). Skipped if the repo
-# is missing.
-SPOTLIGHT = {
+# Fifth card, after the brands. Facts from the humanize README (three modes:
+# rewrite, write, review). Skipped if the repo is missing.
+EXTRA = {
     "repo": "humanize", "title": "humanize",
-    "tagline": "Strips the AI tells out of a draft. Keeps every fact.",
-    "desc": "A Claude Agent Skill that rewrites robotic AI text into natural writing without changing a fact, and reviews drafts for AI tells.",
-    "tags": ["Claude Skill", "English + Arabic", "Python checker", "Wikipedia guide"],
+    "desc": "Turns robotic AI text into natural writing, every fact intact.",
+    "tags": ["Claude Skill", "Python", "Arabic"],
     "stack": "Python · Agent Skill",
     "ring": ([1 / 3] * 3, "3", "modes"),
 }
@@ -485,7 +483,7 @@ def pick_repos(repos):
     by_name = {r["name"]: r for r in repos if not r.get("fork")}
     chosen = [(by_name[f["repo"]], f) for f in FEATURED if f["repo"] in by_name]
     used = {r["name"] for r, _ in chosen}
-    rest = sorted((r for r in by_name.values() if r["name"] not in used and r["name"] != LOGIN),
+    rest = sorted((r for r in by_name.values() if r["name"] not in used | {LOGIN, EXTRA["repo"]}),
                   key=lambda r: r["pushed_at"], reverse=True)
     chosen += [(r, {}) for r in rest[: max(0, 2 - len(chosen))]]
     return chosen[:2]
@@ -512,46 +510,9 @@ def ring(cx, cy, segs, center, label, i):
     return "".join(out)
 
 
-def spotlight(d, x, y, w, h, now):
-    """Full-width card for the SPOTLIGHT repo, in the same style as the grid."""
-    p, f = P, SPOTLIGHT
-    r = next((r for r in d["repos"] if r["name"] == f["repo"] and not r.get("fork")), None)
-    if not r:
-        return "", None
-    per = 2 * (w + h)
-    stars = f"★ {compact(r['stars'])}" if r["stars"] else ""
-    foot = " · ".join(v for v in (f["stack"], stars, f"updated {ago(r['pushed_at'], now)}") if v)
-    tag_svg, tx = [], x + 28
-    for t in f["tags"]:
-        tw = text_w(t, 14, True) + 26
-        tag_svg.append(f'<rect x="{tx:.0f}" y="{y + 200}" width="{tw:.0f}" height="30" rx="15" fill="{p["bg1"]}" stroke="{p["line"]}" stroke-width="1.5"/>'
-                       f'<text x="{tx + tw / 2:.0f}" y="{y + 220}" text-anchor="middle" class="m" font-size="14" fill="{p["muted"]}">{esc(t)}</text>')
-        tx += tw + 8
-    desc = "".join(f'<text x="{x + 28}" y="{y + 156 + j * 26}" class="s" font-size="18" fill="{p["muted"]}">{esc(l)}</text>'
-                   for j, l in enumerate(wrap(f["desc"], 72, 2)))
-    rg = f["ring"]
-    svg_ = f"""<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="20" fill="url(#spot)" stroke="{p['bright']}" stroke-opacity=".6" stroke-width="1.5"/>
-<rect x="{x + .75}" y="{y + .75}" width="{w - 1.5}" height="{h - 1.5}" rx="19.5" stroke="url(#glass)"/>
-<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="20" stroke="{p['light']}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="200 {per - 200}" filter="url(#glow)">
-  <animate attributeName="stroke-dashoffset" values="{per};0" dur="8s" {LOOP}/>
-</rect>
-<text x="{x + 28}" y="{y + 40}" class="m" font-size="14" letter-spacing="2" fill="{p['light']}">◆ SPOTLIGHT · REPO</text>
-<text x="{x + w - 190}" y="{y + 40}" text-anchor="end" class="m" font-size="15" fill="{p['dim']}">{esc(foot)}</text>
-<text x="{x + 28}" y="{y + 86}" class="s" font-size="36" font-weight="800" fill="{p['text']}">{esc(f['title'])}<tspan fill="{p['bright']}">.</tspan></text>
-<text x="{x + 28}" y="{y + 120}" class="s" font-size="21" font-style="italic" fill="{p['light']}">{esc(f['tagline'])}</text>
-{desc}
-{''.join(tag_svg)}
-{ring(x + w - 100, y + h / 2 - 14, rg[0], rg[1], rg[2], 4)}"""
-    return svg_, f["title"]
-
-
 def landmarks(d, stamp):
     p = P
     now = dt.datetime.strptime(d["generated_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
-    sw, sh = W - 108, 250
-    spot_svg, spot_name = spotlight(d, 54, 136, sw, sh, now)
-    grid_top = 136 + (sh + 24 if spot_svg else 0)
-    H = grid_top + 2 * 260 + 24 + 64
     items = []
     for r, f in pick_repos(d["repos"]):
         langs = r.get("languages") or {}
@@ -569,11 +530,21 @@ def landmarks(d, stamp):
     for b in BRANDS:
         n = len(b["channels"])
         items.append((b["kind"], b["name"], b["desc"], b["tags"], " · ".join(b["channels"]), ([1 / n] * n, str(n), "channels")))
-    cw, ch, gx, gy, x0, y0 = 534, 260, 24, 24, 54, grid_top
+    ex = next((r for r in d["repos"] if r["name"] == EXTRA["repo"] and not r.get("fork")), None)
+    if ex:
+        stars = f"★ {compact(ex['stars'])}" if ex["stars"] else ""
+        foot = " · ".join(v for v in (EXTRA["stack"], stars, f"updated {ago(ex['pushed_at'], now)}") if v)
+        items.append(("REPO", EXTRA["title"], EXTRA["desc"], EXTRA["tags"], foot, EXTRA["ring"]))
+    items = items[:5]
+    rows = (len(items) + 1) // 2
+    H = 136 + rows * 260 + (rows - 1) * 24 + 64
+    cw, ch, gx, gy, x0, y0 = 534, 260, 24, 24, 54, 136
     per = 2 * (cw + ch)
     cards = []
-    for i, (kind, name, desc, tags, foot, rg) in enumerate(items[:4]):
+    for i, (kind, name, desc, tags, foot, rg) in enumerate(items):
         x = x0 + (i % 2) * (cw + gx)
+        if i == len(items) - 1 and len(items) % 2:
+            x = (W - cw) // 2  # a lone last card sits centred
         y = y0 + (i // 2) * (ch + gy)
         title = wrap(name, 24, 2)
         lines = wrap(desc, 38, 2)
@@ -606,16 +577,13 @@ def landmarks(d, stamp):
     body = f"""{frame(H, stamp)}
 <text x="54" y="82" class="m" font-size="19" letter-spacing="2" fill="{p['light']}">PROJECTS.LOG</text>
 <text x="252" y="82" class="m" font-size="17" fill="{p['dim']}">@{esc(d['user']['login'])} ~ landmarks</text>
-<text x="{W - 54}" y="82" text-anchor="end" class="m" font-size="17" fill="{p['muted']}">{len(items[:4]) + (1 if spot_svg else 0)} projects</text>
+<text x="{W - 54}" y="82" text-anchor="end" class="m" font-size="17" fill="{p['muted']}">{len(items)} projects</text>
 <rect x="54" y="104" width="{W - 108}" height="1.5" fill="{p['line']}"/>
 <rect x="54" y="104" width="160" height="1.5" fill="{p['light']}" filter="url(#glow)">
   <animate attributeName="x" values="54;{W - 214};54" dur="8s" {LOOP}/>
 </rect>
-<defs><linearGradient id="spot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{p['bg2']}"/><stop offset="1" stop-color="{p['bg1b']}"/></linearGradient></defs>
-{spot_svg}
 {''.join(cards)}"""
-    names = ([spot_name] if spot_name else []) + [it[1] for it in items[:4]]
-    return svg(H, body, "Featured projects: " + ", ".join(names))
+    return svg(H, body, "Featured projects: " + ", ".join(it[1] for it in items))
 
 
 # ----------------------------------------------------------------- visit ---
