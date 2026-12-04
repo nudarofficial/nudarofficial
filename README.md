@@ -1,32 +1,36 @@
 <div align="center">
 
-<a href="https://github.com/nudarofficial"><img src="./assets/header.svg" alt="Mohamed Hadj. AI, Marketing, Design. Building Digital Experiences." width="100%" /></a>
+<a href="https://github.com/nudarofficial"><img src="./assets/header.svg" alt="Mohamed Hadj, Nudar: AI, Marketing and Design. Skills: Python, SQL, machine learning, data analysis and design." width="100%" /></a>
 
 </div>
 
-## The city I built this year
+<p align="center">
+I'm Mohamed Hadj. Through <b>Nudar</b>, I build across <b>artificial intelligence</b>, <b>marketing</b>, <b>design</b> and <b>technology</b>.<br>
+On GitHub, that means <b>machine learning in Python</b>, <b>SQL databases</b> and <b>data analysis</b>.
+</p>
 
-<img src="./assets/city.svg" alt="Contribution city: every building is one day of GitHub contributions" width="100%" />
+## The city I built this year · GitHub activity
+
+<img src="./assets/city.svg" alt="Isometric contribution city: each building is one day of GitHub contributions over the last year, and taller buildings mean more contributions" width="100%" />
 
 <p align="center"><sub>Every building is a day. Taller means more contributions.</sub></p>
 
-## Population
+## Population · Profile stats
 
-<img src="./assets/signal.svg" alt="Profile signal: live GitHub stats" width="100%" />
+<img src="./assets/signal.svg" alt="Live profile stats: total contributions, original repositories, active days and longest streak, refreshed daily" width="100%" />
 
-## Landmarks
+## Landmarks · Featured projects
 
-<img src="./assets/landmarks.svg" alt="Projects: bug-hunter, Nudar Official, Astrovenx" width="100%" />
+<img src="./assets/landmarks.svg" alt="Featured projects: Water Quality Classifier, Student Performance Early-Warning SQL, Nudar Official and Astrovenx" width="100%" />
 
-<p align="center"><sub>
-<a href="https://github.com/nudarofficial/bug-hunter">bug-hunter</a> ·
-<a href="https://github.com/nudarofficial/humanize">humanize</a> ·
-<a href="https://www.instagram.com/nudarofficial">Nudar Official</a> ·
-<a href="https://www.youtube.com/@astrovenx">Astrovenx</a> ·
-<a href="https://github.com/nudarofficial?tab=repositories">All repositories</a>
-</sub></p>
+- **[Water Quality Classifier](https://github.com/nudarofficial/water-quality-classifier)**: a Python machine learning project. A Gaussian Naive Bayes model built with scikit-learn classifies water samples as Safe or Not Safe from pH, turbidity and TDS, with tests run by GitHub Actions. It uses a small synthetic, rule-labelled dataset.
+- **[Student Performance Early-Warning SQL](https://github.com/nudarofficial/student-performance-early-warning-sql)**: a normalized MySQL database of student grades and attendance. A rule-based SQL label flags at-risk students. Includes 14 documented queries, an XML export and an optional PHP viewer, all on fictional sample data.
+- **[Nudar Official](https://www.instagram.com/nudarofficial)**: tools, ideas and lessons on AI, marketing and design, on Instagram and TikTok.
+- **[Astrovenx](https://www.youtube.com/@astrovenx)**: astronomy content in English on discoveries and space exploration, on Instagram, TikTok and YouTube.
 
-## Visit
+<sub>More work: <a href="https://github.com/nudarofficial?tab=repositories">all repositories</a></sub>
+
+## Visit · Contact
 
 <div align="center">
 
