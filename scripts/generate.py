@@ -16,12 +16,26 @@ import os
 import random
 import re
 import sys
+import time
 import urllib.request
 
 # ---------------------------------------------------------------- config ---
 LOGIN = os.environ.get("GH_USER", "nudarofficial")
-TAGLINE = "AI • Marketing • Design  |  Building Digital Experiences"
-STACK = ["Python", "SQL", "AI", "Design"]
+TAGLINE = "Nudar  |  AI • Marketing • Design"
+STACK = ["Python", "SQL", "Machine Learning", "Data Analysis", "Design"]
+
+# Featured repositories, in order. Descriptions are written from each repo's
+# README; "stack" and "ring" are optional. Missing repos are skipped and the
+# slot falls back to the most recently pushed original repo.
+FEATURED = [
+    {"repo": "water-quality-classifier", "title": "Water Quality Classifier",
+     "desc": "Classifies water samples as Safe or Not Safe from pH, turbidity and TDS.",
+     "tags": ["Python", "scikit-learn", "Naive Bayes"], "stack": "Python · scikit-learn"},
+    {"repo": "student-performance-early-warning-sql", "title": "Student Performance Early-Warning SQL",
+     "desc": "MySQL database that flags at-risk students from grades and attendance.",
+     "tags": ["MySQL", "SQL", "XML"], "stack": "MySQL · PHP viewer",
+     "ring": ([1.0], "14", "SQL queries")},  # count from the repo README
+]
 
 # Palette sampled from the logo (cobalt mark #0432B8 on #E8E8E8 paper).
 P = {
@@ -41,10 +55,10 @@ W = 1200
 
 BRANDS = [
     {"name": "Nudar Official", "kind": "BRAND",
-     "desc": "Independent personal brand sharing tools, ideas and lessons on AI, marketing and design.",
+     "desc": "Tools, ideas and lessons on AI, marketing and design.",
      "tags": ["AI", "Marketing", "Design"], "channels": ["Instagram", "TikTok"]},
     {"name": "Astrovenx", "kind": "BRAND",
-     "desc": "Astronomy content in English: discoveries, space exploration and celestial events.",
+     "desc": "Astronomy content in English on discoveries and space exploration.",
      "tags": ["Astronomy", "Space", "Science"], "channels": ["Instagram", "TikTok", "YouTube"]},
 ]
 
@@ -54,7 +68,18 @@ LOOP = 'repeatCount="indefinite"'
 
 
 # ----------------------------------------------------------------- fetch ---
-def _get(url, token=None, data=None, accept="application/vnd.github+json"):
+def _get(url, token=None, data=None, accept="application/vnd.github+json", tries=3):
+    """GET/POST with retries, so one network blip does not fail the daily run."""
+    for attempt in range(tries):
+        try:
+            return _get_once(url, token, data, accept)
+        except Exception:  # noqa: BLE001
+            if attempt == tries - 1:
+                raise
+            time.sleep(2 ** (attempt + 1))
+
+
+def _get_once(url, token, data, accept):
     headers = {"User-Agent": "profile-cards", "Accept": accept}
     if token:
         headers["Authorization"] = f"Bearer {token}"
@@ -109,7 +134,7 @@ def fetch(token):
     dates = sorted(days)
     avatar = None
     try:
-        body, ctype = _get(user["avatar_url"] + "&s=200", accept="image/*")
+        body, ctype = _get(user["avatar_url"] + "&s=160", accept="image/*")
         avatar = f"data:{ctype or 'image/png'};base64," + base64.b64encode(body).decode()
     except Exception as e:  # noqa: BLE001
         print("avatar fetch failed:", e, file=sys.stderr)
@@ -184,7 +209,7 @@ def mix(a, b, t):
 def svg(h, body, label=""):
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}" '
-        f'role="img" aria-label="{esc(label)}" fill="none">\n'
+        f'role="img" aria-label="{esc(label)}" fill="none">\n<title>{esc(label)}</title>\n'
         f'<style>.s{{font-family:{SANS}}}.m{{font-family:{MONO}}}</style>\n{body}\n</svg>\n'
     )
 
@@ -260,7 +285,7 @@ def header(d, st, stamp):
             f'<text x="{x + w / 2:.0f}" y="288" text-anchor="middle" class="m" font-size="18" fill="{p["text"]}">{esc(s)}</text>')
         x += w + 12
     loc = f' · {u["location"]}' if u.get("location") else ""
-    body = f"""{frame(H, stamp)}
+    body = f"""{frame(H, "")}
 <defs>
 <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{p['bright']}"/><stop offset="1" stop-color="{p['light']}"/></linearGradient>
 <linearGradient id="num" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{p['light']}"/><stop offset="1" stop-color="{p['bright']}"/></linearGradient>
@@ -403,10 +428,10 @@ def signal(d, st, stamp):
     H = 360
     p = P
     _, total, active, longest = st
-    repos = d["user"].get("public_repos") or len(d["repos"])
+    repos = len([r for r in d["repos"] if not r.get("fork")])
     tiles = [
         ("CONTRIBUTIONS", total, milestone(total), p["light"], ""),
-        ("PUBLIC REPOS", repos, milestone(repos), p["text"], ""),
+        ("ORIGINAL REPOS", repos, milestone(repos), p["text"], ""),
         ("ACTIVE DAYS", active, 365, p["bright"], ""),
         ("LONGEST STREAK", longest, milestone(longest), p["text"], "d"),
     ]
@@ -439,17 +464,19 @@ def signal(d, st, stamp):
 <circle cx="{rx}" cy="{ry}" r="9" fill="{p['bright']}" filter="url(#glow)">
   <animate attributeName="r" values="8;11;8" dur="1.4s" {LOOP}/><animate attributeName="opacity" values="1;.5;1" dur="1.4s" {LOOP}/></circle>
 {''.join(out)}"""
-    return svg(H, body, f"Profile signal: {total} contributions, {repos} repos, {active} active days")
+    return svg(H, body, f"Profile stats: {total} contributions, {repos} original repositories, {active} active days, longest streak {longest} days")
 
 
 # ------------------------------------------------------------- landmarks ---
 def pick_repos(repos):
-    own = [r for r in repos if not r.get("fork")]
-    others = sorted((r for r in own if r["name"] != LOGIN), key=lambda r: (r["stars"], r["pushed_at"]), reverse=True)
-    chosen = others[:2]
-    if len(chosen) < 2:
-        chosen += [r for r in own if r["name"] == LOGIN][: 2 - len(chosen)]
-    return chosen
+    """Featured repos from FEATURED, topped up with recent original repos."""
+    by_name = {r["name"]: r for r in repos if not r.get("fork")}
+    chosen = [(by_name[f["repo"]], f) for f in FEATURED if f["repo"] in by_name]
+    used = {r["name"] for r, _ in chosen}
+    rest = sorted((r for r in by_name.values() if r["name"] not in used and r["name"] != LOGIN),
+                  key=lambda r: r["pushed_at"], reverse=True)
+    chosen += [(r, {}) for r in rest[: max(0, 2 - len(chosen))]]
+    return chosen[:2]
 
 
 def ring(cx, cy, segs, center, label, i):
@@ -474,11 +501,11 @@ def ring(cx, cy, segs, center, label, i):
 
 
 def landmarks(d, stamp):
-    H = 704
+    H = 744
     p = P
     now = dt.datetime.strptime(d["generated_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
     items = []
-    for r in pick_repos(d["repos"]):
+    for r, f in pick_repos(d["repos"]):
         langs = r.get("languages") or {}
         tot = sum(langs.values())
         if tot:
@@ -486,38 +513,48 @@ def landmarks(d, stamp):
             rg = ([n / tot], f"{round(n / tot * 100)}%", top)
         else:
             top, rg = "", ([], "n/a", "no code yet")
-        foot = " · ".join(x for x in (top, f"★ {compact(r['stars'])}" if r["stars"] else "", f"updated {ago(r['pushed_at'], now)}") if x)
-        items.append(("REPO", r["name"], r["description"], r.get("topics") or ([top] if top else []), foot, rg))
+        rg = f.get("ring", rg)
+        stars = f"★ {compact(r['stars'])}" if r["stars"] else ""
+        foot = " · ".join(x for x in (f.get("stack", top), stars, f"updated {ago(r['pushed_at'], now)}") if x)
+        tags = f.get("tags") or r.get("topics") or ([top] if top else [])
+        items.append(("REPO", f.get("title", r["name"]), f.get("desc", r["description"]), tags, foot, rg))
     for b in BRANDS:
         n = len(b["channels"])
         items.append((b["kind"], b["name"], b["desc"], b["tags"], " · ".join(b["channels"]), ([1 / n] * n, str(n), "channels")))
-    cw, ch, gx, gy, x0, y0 = 534, 240, 24, 24, 54, 136
+    cw, ch, gx, gy, x0, y0 = 534, 260, 24, 24, 54, 136
     per = 2 * (cw + ch)
     cards = []
     for i, (kind, name, desc, tags, foot, rg) in enumerate(items[:4]):
         x = x0 + (i % 2) * (cw + gx)
         y = y0 + (i // 2) * (ch + gy)
+        title = wrap(name, 24, 2)
+        lines = wrap(desc, 38, 2)
+        ty = y + 76 + 30 * (len(title) - 1)      # last title baseline
+        dy = ty + 34                              # first description line
+        tag_y = dy + 26 * (len(lines) - 1) + 18   # top of the tag row
         tag_svg, tx = [], x + 28
         for t in tags:
             w = text_w(t, 14, True) + 26
             if tx + w > x + 380:
                 break
-            tag_svg.append(f'<rect x="{tx:.0f}" y="{y + 156}" width="{w:.0f}" height="30" rx="15" fill="{p["bg1"]}" stroke="{p["line"]}" stroke-width="1.5"/>'
-                           f'<text x="{tx + w / 2:.0f}" y="{y + 176}" text-anchor="middle" class="m" font-size="14" fill="{p["muted"]}">{esc(t)}</text>')
+            tag_svg.append(f'<rect x="{tx:.0f}" y="{tag_y}" width="{w:.0f}" height="30" rx="15" fill="{p["bg1"]}" stroke="{p["line"]}" stroke-width="1.5"/>'
+                           f'<text x="{tx + w / 2:.0f}" y="{tag_y + 20}" text-anchor="middle" class="m" font-size="14" fill="{p["muted"]}">{esc(t)}</text>')
             tx += w + 8
-        desc_svg = "".join(f'<text x="{x + 28}" y="{y + 112 + j * 26}" class="s" font-size="18" fill="{p["muted"]}">{esc(l)}</text>'
-                           for j, l in enumerate(wrap(desc, 38, 2)))
+        desc_svg = "".join(f'<text x="{x + 28}" y="{dy + j * 26}" class="s" font-size="18" fill="{p["muted"]}">{esc(l)}</text>'
+                           for j, l in enumerate(lines))
+        title_svg = "".join(f'<text x="{x + 28}" y="{y + 76 + j * 30}" class="s" font-size="26" font-weight="800" fill="{p["text"]}">{esc(l)}</text>'
+                            for j, l in enumerate(title))
         cards.append(f"""<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="20" fill="{p['bg2']}" stroke="{p['line']}" stroke-width="1.5"/>
 <rect x="{x + .75}" y="{y + .75}" width="{cw - 1.5}" height="{ch - 1.5}" rx="19.5" stroke="url(#glass)"/>
 <rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="20" stroke="{p['light']}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="120 {per - 120}" filter="url(#glow)">
   <animate attributeName="stroke-dashoffset" values="{per};0" dur="6s" begin="{i * 1.5:.1f}s" {LOOP}/>
 </rect>
 <text x="{x + 28}" y="{y + 42}" class="m" font-size="14" letter-spacing="2" fill="{p['light']}">◆ {kind}</text>
-<text x="{x + 28}" y="{y + 80}" class="s" font-size="30" font-weight="800" fill="{p['text']}">{esc(name)}</text>
+{title_svg}
 {desc_svg}
 {''.join(tag_svg)}
-<text x="{x + 28}" y="{y + 218}" class="m" font-size="15" fill="{p['dim']}">{esc(foot)}</text>
-{ring(x + cw - 92, y + 104, rg[0], rg[1], rg[2], i)}""")
+<text x="{x + 28}" y="{y + ch - 24}" class="m" font-size="15" fill="{p['dim']}">{esc(foot)}</text>
+{ring(x + cw - 92, y + 112, rg[0], rg[1], rg[2], i)}""")
     body = f"""{frame(H, stamp)}
 <text x="54" y="82" class="m" font-size="19" letter-spacing="2" fill="{p['light']}">PROJECTS.LOG</text>
 <text x="252" y="82" class="m" font-size="17" fill="{p['dim']}">@{esc(d['user']['login'])} ~ landmarks</text>
@@ -527,7 +564,7 @@ def landmarks(d, stamp):
   <animate attributeName="x" values="54;{W - 214};54" dur="8s" {LOOP}/>
 </rect>
 {''.join(cards)}"""
-    return svg(H, body, "Projects: " + ", ".join(it[1] for it in items[:4]))
+    return svg(H, body, "Featured projects: " + ", ".join(it[1] for it in items[:4]))
 
 
 # ----------------------------------------------------------------- visit ---
