@@ -21,15 +21,17 @@ On GitHub, that means <b>machine learning in Python</b>, <b>SQL databases</b> an
 
 ## Landmarks · Featured projects
 
-<img src="./assets/landmarks.svg" alt="Featured projects: Water Quality Classifier, Student Performance Early-Warning SQL, Nudar Official, Astrovenx and humanize" width="100%" />
+<p align="center">
+<a href="https://github.com/nudarofficial/humanize"><img src="./assets/project-humanize.svg" width="32%" alt="humanize: turns robotic AI text into natural writing, every fact intact" /></a>
+<a href="https://github.com/nudarofficial/water-quality-classifier"><img src="./assets/project-water-quality-classifier.svg" width="32%" alt="Water Quality Classifier: machine learning model that rates water Safe or Not Safe" /></a>
+<a href="https://github.com/nudarofficial/student-performance-early-warning-sql"><img src="./assets/project-student-performance-early-warning-sql.svg" width="32%" alt="Student Performance Early-Warning SQL: MySQL database that flags at-risk students early" /></a>
+</p>
+<p align="center">
+<a href="https://www.instagram.com/nudarofficial"><img src="./assets/project-nudar-official.svg" width="32%" alt="Nudar Official: tools, ideas and lessons on AI, marketing and design" /></a>
+<a href="https://www.youtube.com/@astrovenx"><img src="./assets/project-astrovenx.svg" width="32%" alt="Astrovenx: space discoveries and celestial events, in English" /></a>
+</p>
 
-- **[Water Quality Classifier](https://github.com/nudarofficial/water-quality-classifier)**: a Python machine learning project. A Gaussian Naive Bayes model built with scikit-learn classifies water samples as Safe or Not Safe from pH, turbidity and TDS, with tests run by GitHub Actions. It uses a small synthetic, rule-labelled dataset.
-- **[Student Performance Early-Warning SQL](https://github.com/nudarofficial/student-performance-early-warning-sql)**: a normalized MySQL database of student grades and attendance. A rule-based SQL label flags at-risk students. Includes 14 documented queries, an XML export and an optional PHP viewer, all on fictional sample data.
-- **[Nudar Official](https://www.instagram.com/nudarofficial)**: tools, ideas and lessons on AI, marketing and design, on Instagram and TikTok.
-- **[Astrovenx](https://www.youtube.com/@astrovenx)**: astronomy content in English on discoveries and space exploration, on Instagram, TikTok and YouTube.
-- **[humanize](https://github.com/nudarofficial/humanize)**: turns robotic AI text into natural writing, every fact intact.
-
-<sub>More work: <a href="https://github.com/nudarofficial?tab=repositories">all repositories</a></sub>
+<p align="center"><sub><a href="https://github.com/nudarofficial?tab=repositories">All repositories</a></sub></p>
 
 ## Visit · Contact
 
