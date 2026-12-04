@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="390" viewBox="0 0 400 390" role="img" aria-label="humanize: Turns robotic AI text into natural writing, every fact intact." fill="none">
+<title>humanize: Turns robotic AI text into natural writing, every fact intact.</title>
+<style>.s{font-family:'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif}.m{font-family:'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace}</style>
+<defs>
+<linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080D1C"/><stop offset="1" stop-color="#0E1A44"/></linearGradient>
+<linearGradient id="thumb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E1A44"/><stop offset="1" stop-color="#04060D"/></linearGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FA8FF"/><stop offset="1" stop-color="#2F5BFF"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8FA8FF" stop-opacity="0"/><stop offset=".5" stop-color="#8FA8FF" stop-opacity=".5"/><stop offset="1" stop-color="#8FA8FF" stop-opacity="0"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".22"/><stop offset=".4" stop-color="#FFFFFF" stop-opacity=".05"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".12"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<clipPath id="tc"><rect x="16" y="16" width="368" height="160" rx="14"/></clipPath>
+</defs>
+<rect x="2" y="2" width="396" height="386" rx="22" fill="url(#panel)" stroke="#1E2A52" stroke-width="1.5"/>
+<rect x="2.75" y="2.75" width="394.5" height="384.5" rx="21.5" stroke="url(#glass)"/>
+<rect x="2" y="2" width="396" height="386" rx="22" stroke="#8FA8FF" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="90 1474" filter="url(#glow)">
+  <animate attributeName="stroke-dashoffset" values="1564;0" dur="7s" begin="0.0s" repeatCount="indefinite"/>
+</rect>
+<rect x="16" y="16" width="368" height="160" rx="14" fill="url(#thumb)" stroke="#1E2A52"/>
+<g clip-path="url(#tc)"><rect x="50" y="46" width="276" height="8" rx="4" fill="#1E2A52"/><g><rect x="104" y="44" width="66" height="12" rx="4" fill="#8FA8FF" opacity=".35"/><line x1="104" y1="50" x2="170" y2="50" stroke="#8FA8FF" stroke-width="2"/><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.27;0.33;.94;1" dur="4s" repeatCount="indefinite"/></g><rect x="50" y="68" width="234" height="8" rx="4" fill="#1E2A52"/><g><rect x="185" y="66" width="60" height="12" rx="4" fill="#8FA8FF" opacity=".35"/><line x1="185" y1="72" x2="245" y2="72" stroke="#8FA8FF" stroke-width="2"/><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.53;0.59;.94;1" dur="4s" repeatCount="indefinite"/></g><rect x="50" y="90" width="264" height="8" rx="4" fill="#1E2A52"/><rect x="50" y="112" width="210" height="8" rx="4" fill="#1E2A52"/><g><rect x="74" y="110" width="78" height="12" rx="4" fill="#8FA8FF" opacity=".35"/><line x1="74" y1="116" x2="152" y2="116" stroke="#8FA8FF" stroke-width="2"/><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.19;0.25;.94;1" dur="4s" repeatCount="indefinite"/></g><rect x="50" y="134" width="165" height="8" rx="4" fill="#1E2A52"/><rect x="16" y="16" width="26" height="160" fill="url(#beam)"><animateTransform attributeName="transform" type="translate" values="10 0;332 0" dur="4s" repeatCount="indefinite"/></rect></g>
+<text x="28" y="208" class="m" font-size="13" letter-spacing="2" fill="#8FA8FF">◆ BUILD · REPO</text>
+<text x="26" y="244" class="s" font-size="29" font-weight="800" fill="#E8E8E8">humanize</text>
+<text x="28" y="276" class="s" font-size="18" fill="#9AA3BC">Turns robotic AI text into natural</text><text x="28" y="300" class="s" font-size="18" fill="#9AA3BC">writing, every fact intact.</text>
+<text x="28" y="364" class="m" font-size="14" fill="#5D6788">Claude Skill · English + Arabic · ★ 1</text>
+</svg>

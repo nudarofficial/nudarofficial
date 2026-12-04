@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="390" viewBox="0 0 400 390" role="img" aria-label="Nudar Official: Tools, ideas and lessons on AI, marketing and design." fill="none">
+<title>Nudar Official: Tools, ideas and lessons on AI, marketing and design.</title>
+<style>.s{font-family:'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif}.m{font-family:'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace}</style>
+<defs>
+<linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080D1C"/><stop offset="1" stop-color="#0E1A44"/></linearGradient>
+<linearGradient id="thumb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E1A44"/><stop offset="1" stop-color="#04060D"/></linearGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FA8FF"/><stop offset="1" stop-color="#2F5BFF"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8FA8FF" stop-opacity="0"/><stop offset=".5" stop-color="#8FA8FF" stop-opacity=".5"/><stop offset="1" stop-color="#8FA8FF" stop-opacity="0"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".22"/><stop offset=".4" stop-color="#FFFFFF" stop-opacity=".05"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".12"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<clipPath id="tc"><rect x="16" y="16" width="368" height="160" rx="14"/></clipPath>
+</defs>
+<rect x="2" y="2" width="396" height="386" rx="22" fill="url(#panel)" stroke="#1E2A52" stroke-width="1.5"/>
+<rect x="2.75" y="2.75" width="394.5" height="384.5" rx="21.5" stroke="url(#glass)"/>
+<rect x="2" y="2" width="396" height="386" rx="22" stroke="#8FA8FF" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="90 1474" filter="url(#glow)">
+  <animate attributeName="stroke-dashoffset" values="1564;0" dur="7s" begin="4.2s" repeatCount="indefinite"/>
+</rect>
+<rect x="16" y="16" width="368" height="160" rx="14" fill="url(#thumb)" stroke="#1E2A52"/>
+<g clip-path="url(#tc)"><g filter="url(#glow)"><line x1="108" y1="62.0" x2="108" y2="130.0" stroke="#2F5BFF" stroke-width="11" stroke-linecap="round" transform="rotate(0 108 96.0)"/><line x1="108" y1="62.0" x2="108" y2="130.0" stroke="#2F5BFF" stroke-width="11" stroke-linecap="round" transform="rotate(60 108 96.0)"/><line x1="108" y1="62.0" x2="108" y2="130.0" stroke="#2F5BFF" stroke-width="11" stroke-linecap="round" transform="rotate(120 108 96.0)"/><animateTransform attributeName="transform" type="rotate" from="0 108 96.0" to="360 108 96.0" dur="16s" repeatCount="indefinite"/></g><circle cx="202" cy="57" r="4" fill="#8FA8FF"><animate attributeName="opacity" values="1;.2;1" dur="2.4s" begin="0.0s" repeatCount="indefinite"/></circle><text x="216" y="62" class="m" font-size="15" letter-spacing="2.5" fill="#E8E8E8">AI</text><circle cx="202" cy="87" r="4" fill="#8FA8FF"><animate attributeName="opacity" values="1;.2;1" dur="2.4s" begin="0.8s" repeatCount="indefinite"/></circle><text x="216" y="92" class="m" font-size="15" letter-spacing="2.5" fill="#E8E8E8">MARKETING</text><circle cx="202" cy="117" r="4" fill="#8FA8FF"><animate attributeName="opacity" values="1;.2;1" dur="2.4s" begin="1.6s" repeatCount="indefinite"/></circle><text x="216" y="122" class="m" font-size="15" letter-spacing="2.5" fill="#E8E8E8">DESIGN</text></g>
+<text x="28" y="208" class="m" font-size="13" letter-spacing="2" fill="#8FA8FF">◆ CREATE · BRAND</text>
+<text x="26" y="244" class="s" font-size="29" font-weight="800" fill="#E8E8E8">Nudar Official</text>
+<text x="28" y="276" class="s" font-size="18" fill="#9AA3BC">Tools, ideas and lessons on AI,</text><text x="28" y="300" class="s" font-size="18" fill="#9AA3BC">marketing and design.</text>
+<text x="28" y="364" class="m" font-size="14" fill="#5D6788">Instagram · TikTok</text>
+</svg>
