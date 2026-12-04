@@ -24,28 +24,27 @@ LOGIN = os.environ.get("GH_USER", "nudarofficial")
 TAGLINE = "Nudar  |  AI • Marketing • Design"
 STACK = ["Python", "SQL", "Machine Learning", "Data Analysis", "Design"]
 
-# Featured repositories, in order. Descriptions are written from each repo's
-# README; "stack" and "ring" are optional. Missing repos are skipped and the
-# slot falls back to the most recently pushed original repo.
-FEATURED = [
-    {"repo": "water-quality-classifier", "title": "Water Quality Classifier",
-     "desc": "Classifies water samples as Safe or Not Safe from pH, turbidity and TDS.",
-     "tags": ["Python", "scikit-learn", "Naive Bayes"], "stack": "Python · scikit-learn"},
-    {"repo": "student-performance-early-warning-sql", "title": "Student Performance Early-Warning SQL",
-     "desc": "MySQL database that flags at-risk students from grades and attendance.",
-     "tags": ["MySQL", "SQL", "XML"], "stack": "MySQL · PHP viewer",
-     "ring": ([1.0], "14", "SQL queries")},  # count from the repo README
+# Project cards, in README order. Descriptions come from each project's own
+# README or channel. "repo" adds a live star count when there is one.
+PROJECTS = [
+    {"slug": "humanize", "kind": "BUILD · REPO", "title": "humanize", "repo": "humanize", "motif": "humanize",
+     "desc": "Turns robotic AI text into natural writing, every fact intact.",
+     "meta": "Claude Skill · English + Arabic"},
+    {"slug": "water-quality-classifier", "kind": "BUILD · REPO", "title": "Water Quality Classifier",
+     "repo": "water-quality-classifier", "motif": "water",
+     "desc": "Machine learning model that rates water Safe or Not Safe.",
+     "meta": "Python · scikit-learn"},
+    {"slug": "student-performance-early-warning-sql", "kind": "BUILD · REPO",
+     "title": "Student Performance Early-Warning SQL", "repo": "student-performance-early-warning-sql", "motif": "sql",
+     "desc": "MySQL database that flags at-risk students early.",
+     "meta": "MySQL · SQL · XML"},
+    {"slug": "nudar-official", "kind": "CREATE · BRAND", "title": "Nudar Official", "motif": "nudar",
+     "desc": "Tools, ideas and lessons on AI, marketing and design.",
+     "meta": "Instagram · TikTok"},
+    {"slug": "astrovenx", "kind": "CREATE · CHANNEL", "title": "Astrovenx", "motif": "astro",
+     "desc": "Space discoveries and celestial events, in English.",
+     "meta": "Instagram · TikTok · YouTube"},
 ]
-
-# Fifth card, after the brands. Facts from the humanize README (three modes:
-# rewrite, write, review). Skipped if the repo is missing.
-EXTRA = {
-    "repo": "humanize", "title": "humanize",
-    "desc": "Turns robotic AI text into natural writing, every fact intact.",
-    "tags": ["Claude Skill", "Python", "Arabic"],
-    "stack": "Python · Agent Skill",
-    "ring": ([1 / 3] * 3, "3", "modes"),
-}
 
 # Palette sampled from the logo (cobalt mark #0432B8 on #E8E8E8 paper).
 P = {
@@ -62,15 +61,6 @@ P = {
     "dim": "#5D6788",
 }
 W = 1200
-
-BRANDS = [
-    {"name": "Nudar Official", "kind": "BRAND",
-     "desc": "Tools, ideas and lessons on AI, marketing and design.",
-     "tags": ["AI", "Marketing", "Design"], "channels": ["Instagram", "TikTok"]},
-    {"name": "Astrovenx", "kind": "BRAND",
-     "desc": "Astronomy content in English on discoveries and space exploration.",
-     "tags": ["Astronomy", "Space", "Science"], "channels": ["Instagram", "TikTok", "YouTube"]},
-]
 
 SANS = "'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif"
 MONO = "'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace"
@@ -477,113 +467,155 @@ def signal(d, st, stamp):
     return svg(H, body, f"Profile stats: {total} contributions, {repos} original repositories, {active} active days, longest streak {longest} days")
 
 
-# ------------------------------------------------------------- landmarks ---
-def pick_repos(repos):
-    """Featured repos from FEATURED, topped up with recent original repos."""
-    by_name = {r["name"]: r for r in repos if not r.get("fork")}
-    chosen = [(by_name[f["repo"]], f) for f in FEATURED if f["repo"] in by_name]
-    used = {r["name"] for r, _ in chosen}
-    rest = sorted((r for r in by_name.values() if r["name"] not in used | {LOGIN, EXTRA["repo"]}),
-                  key=lambda r: r["pushed_at"], reverse=True)
-    chosen += [(r, {}) for r in rest[: max(0, 2 - len(chosen))]]
-    return chosen[:2]
+# -------------------------------------------------------------- projects ---
+def card_svg(w, h, body, label):
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
+        f'role="img" aria-label="{esc(label)}" fill="none">\n<title>{esc(label)}</title>\n'
+        f'<style>.s{{font-family:{SANS}}}.m{{font-family:{MONO}}}</style>\n{body}\n</svg>\n'
+    )
 
 
-def ring(cx, cy, segs, center, label, i):
-    p, r = P, 44
-    c = 2 * math.pi * r
-    out = [f'<circle cx="{cx}" cy="{cy}" r="{r + 16}" stroke="{p["light"]}" stroke-opacity=".55" stroke-width="2" stroke-dasharray="4 10">'
-           f'<animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="{14 + i * 2}s" {LOOP}/></circle>',
-           f'<circle cx="{cx}" cy="{cy}" r="{r + 16}" stroke="{p["bright"]}" stroke-width="3" stroke-linecap="round" stroke-dasharray="40 {2 * math.pi * (r + 16) - 40:.1f}" filter="url(#glow)">'
-           f'<animateTransform attributeName="transform" type="rotate" from="360 {cx} {cy}" to="0 {cx} {cy}" dur="6s" {LOOP}/></circle>',
-           f'<circle cx="{cx}" cy="{cy}" r="{r}" stroke="{p["line"]}" stroke-width="10"/>']
-    start, gap = 0.0, (0.03 if len(segs) > 1 else 0)
-    for k, f in enumerate(segs):
-        ln = max(0.0, f - gap) * c
-        out.append(
-            f'<circle cx="{cx}" cy="{cy}" r="{r}" stroke="{p["bright"] if k % 2 == 0 else p["light"]}" stroke-width="10" stroke-linecap="round" '
-            f'stroke-dasharray="{ln:.1f} {c:.1f}" stroke-dashoffset="{-c * start:.1f}" transform="rotate(-90 {cx} {cy})" filter="url(#glow)">'
-            f'<animate attributeName="stroke-opacity" values="1;.55;1" dur="2.6s" begin="{k * 0.4:.1f}s" {LOOP}/></circle>')
-        start += f
-    out.append(f'<text x="{cx}" y="{cy + 8}" text-anchor="middle" class="s" font-size="24" font-weight="800" fill="{p["text"]}">{esc(center)}</text>')
-    out.append(f'<text x="{cx}" y="{cy + 88}" text-anchor="middle" class="m" font-size="14" fill="{p["muted"]}">{esc(label)}</text>')
+def motif_humanize(x, y, w, h):
+    """Lines of text; a scan beam passes and the AI tells fade out."""
+    p = P
+    out, rows = [], [(0, .92, [(.18, .22)]), (1, .78, [(.45, .2)]), (2, .88, []), (3, .7, [(.08, .26)]), (4, .55, [])]
+    for r, length, tells in rows:
+        ly = y + 30 + r * 22
+        out.append(f'<rect x="{x + 34}" y="{ly}" width="{(w - 68) * length:.0f}" height="8" rx="4" fill="{p["line"]}"/>')
+        for start, size in tells:
+            tx, tw = x + 34 + (w - 68) * start, (w - 68) * size
+            f = start + size / 2
+            k = f"0;{max(.01, f - .02):.2f};{f + .04:.2f};.94;1"
+            out.append(f'<g><rect x="{tx:.0f}" y="{ly - 2}" width="{tw:.0f}" height="12" rx="4" fill="{p["light"]}" opacity=".35"/>'
+                       f'<line x1="{tx:.0f}" y1="{ly + 4}" x2="{tx + tw:.0f}" y2="{ly + 4}" stroke="{p["light"]}" stroke-width="2"/>'
+                       f'<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="{k}" dur="4s" {LOOP}/></g>')
+    out.append(f'<rect x="{x}" y="{y}" width="26" height="{h}" fill="url(#beam)">'
+               f'<animateTransform attributeName="transform" type="translate" values="10 0;{w - 36} 0" dur="4s" {LOOP}/></rect>')
     return "".join(out)
 
 
-def landmarks(d, stamp):
+def motif_water(x, y, w, h):
+    """A water drop with ripples beside two clusters of samples."""
     p = P
-    now = dt.datetime.strptime(d["generated_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
-    items = []
-    for r, f in pick_repos(d["repos"]):
-        langs = r.get("languages") or {}
-        tot = sum(langs.values())
-        if tot:
-            top, n = max(langs.items(), key=lambda kv: kv[1])
-            rg = ([n / tot], f"{round(n / tot * 100)}%", top)
-        else:
-            top, rg = "", ([], "n/a", "no code yet")
-        rg = f.get("ring", rg)
-        stars = f"★ {compact(r['stars'])}" if r["stars"] else ""
-        foot = " · ".join(x for x in (f.get("stack", top), stars, f"updated {ago(r['pushed_at'], now)}") if x)
-        tags = f.get("tags") or r.get("topics") or ([top] if top else [])
-        items.append(("REPO", f.get("title", r["name"]), f.get("desc", r["description"]), tags, foot, rg))
-    for b in BRANDS:
-        n = len(b["channels"])
-        items.append((b["kind"], b["name"], b["desc"], b["tags"], " · ".join(b["channels"]), ([1 / n] * n, str(n), "channels")))
-    ex = next((r for r in d["repos"] if r["name"] == EXTRA["repo"] and not r.get("fork")), None)
-    if ex:
-        stars = f"★ {compact(ex['stars'])}" if ex["stars"] else ""
-        foot = " · ".join(v for v in (EXTRA["stack"], stars, f"updated {ago(ex['pushed_at'], now)}") if v)
-        items.append(("REPO", EXTRA["title"], EXTRA["desc"], EXTRA["tags"], foot, EXTRA["ring"]))
-    items = items[:5]
-    rows = (len(items) + 1) // 2
-    H = 136 + rows * 260 + (rows - 1) * 24 + 64
-    cw, ch, gx, gy, x0, y0 = 534, 260, 24, 24, 54, 136
-    per = 2 * (cw + ch)
-    cards = []
-    for i, (kind, name, desc, tags, foot, rg) in enumerate(items):
-        x = x0 + (i % 2) * (cw + gx)
-        if i == len(items) - 1 and len(items) % 2:
-            x = (W - cw) // 2  # a lone last card sits centred
-        y = y0 + (i // 2) * (ch + gy)
-        title = wrap(name, 24, 2)
-        lines = wrap(desc, 38, 2)
-        ty = y + 76 + 30 * (len(title) - 1)      # last title baseline
-        dy = ty + 34                              # first description line
-        tag_y = dy + 26 * (len(lines) - 1) + 18   # top of the tag row
-        tag_svg, tx = [], x + 28
-        for t in tags:
-            w = text_w(t, 14, True) + 26
-            if tx + w > x + 380:
-                break
-            tag_svg.append(f'<rect x="{tx:.0f}" y="{tag_y}" width="{w:.0f}" height="30" rx="15" fill="{p["bg1"]}" stroke="{p["line"]}" stroke-width="1.5"/>'
-                           f'<text x="{tx + w / 2:.0f}" y="{tag_y + 20}" text-anchor="middle" class="m" font-size="14" fill="{p["muted"]}">{esc(t)}</text>')
-            tx += w + 8
-        desc_svg = "".join(f'<text x="{x + 28}" y="{dy + j * 26}" class="s" font-size="18" fill="{p["muted"]}">{esc(l)}</text>'
-                           for j, l in enumerate(lines))
-        title_svg = "".join(f'<text x="{x + 28}" y="{y + 76 + j * 30}" class="s" font-size="26" font-weight="800" fill="{p["text"]}">{esc(l)}</text>'
-                            for j, l in enumerate(title))
-        cards.append(f"""<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="20" fill="{p['bg2']}" stroke="{p['line']}" stroke-width="1.5"/>
-<rect x="{x + .75}" y="{y + .75}" width="{cw - 1.5}" height="{ch - 1.5}" rx="19.5" stroke="url(#glass)"/>
-<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="20" stroke="{p['light']}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="120 {per - 120}" filter="url(#glow)">
-  <animate attributeName="stroke-dashoffset" values="{per};0" dur="6s" begin="{i * 1.5:.1f}s" {LOOP}/>
+    cx, cy = x + 92, y + 70
+    out = [f'<path d="M{cx} {cy - 44} C {cx + 20} {cy - 16}, {cx + 32} {cy - 2}, {cx + 32} {cy + 16} A 32 32 0 0 1 {cx - 32} {cy + 16} '
+           f'C {cx - 32} {cy - 2}, {cx - 20} {cy - 16}, {cx} {cy - 44} Z" fill="url(#accent)" filter="url(#glow)"/>']
+    for i in range(2):
+        out.append(f'<ellipse cx="{cx}" cy="{cy + 56}" rx="20" ry="5" stroke="{p["light"]}" stroke-width="1.5">'
+                   f'<animate attributeName="rx" values="16;60" dur="3s" begin="{i * 1.5}s" {LOOP}/>'
+                   f'<animate attributeName="ry" values="4;13" dur="3s" begin="{i * 1.5}s" {LOOP}/>'
+                   f'<animate attributeName="opacity" values=".9;0" dur="3s" begin="{i * 1.5}s" {LOOP}/></ellipse>')
+    rnd = random.Random(3)
+    for i in range(18):
+        safe = i % 2 == 0
+        bx, by = (x + 210, y + 42) if safe else (x + 290, y + 104)
+        dx, dy = rnd.uniform(-36, 36), rnd.uniform(-22, 22)
+        out.append(f'<circle cx="{bx + dx:.0f}" cy="{by + dy:.0f}" r="{4 if safe else 3.5}" fill="{p["light"] if safe else p["bright"]}">'
+                   f'<animate attributeName="opacity" values="1;.35;1" dur="{rnd.uniform(2, 4):.1f}s" {LOOP}/></circle>')
+    out.append(f'<line x1="{x + 196}" y1="{y + h - 10}" x2="{x + w - 16}" y2="{y + 18}" stroke="{p["muted"]}" stroke-width="1.5" stroke-dasharray="5 6">'
+               f'<animate attributeName="stroke-dashoffset" values="0;-22" dur="1.5s" {LOOP}/></line>')
+    return "".join(out)
+
+
+def motif_sql(x, y, w, h):
+    """Three linked tables; one record row flags as at risk."""
+    p = P
+
+    def table(tx, ty, tw, name, flag=False):
+        s = (f'<rect x="{tx}" y="{ty}" width="{tw}" height="62" rx="8" fill="{p["bg1"]}" stroke="{p["line"]}" stroke-width="1.5"/>'
+             f'<rect x="{tx}" y="{ty}" width="{tw}" height="18" rx="8" fill="{p["primary"]}"/>'
+             f'<text x="{tx + 8}" y="{ty + 13}" class="m" font-size="11" fill="{p["text"]}">{name}</text>')
+        for r in range(3):
+            s += f'<rect x="{tx + 8}" y="{ty + 26 + r * 11}" width="{tw - 16 - (r % 2) * 18}" height="5" rx="2.5" fill="{p["line"]}"/>'
+        if flag:
+            s += (f'<rect x="{tx + 4}" y="{ty + 44}" width="{tw - 8}" height="11" rx="3" fill="{p["light"]}">'
+                  f'<animate attributeName="opacity" values=".1;.6;.1" dur="1.6s" {LOOP}/></rect>')
+        return s
+    a = table(x + 22, y + 14, 104, "students")
+    b = table(x + w - 126, y + 14, 104, "courses")
+    c = table(x + w / 2 - 66, y + h - 72, 132, "records", flag=True)
+    links = ""
+    for d_ in (f"M{x + 126} {y + 46} C {x + 160} {y + 46}, {x + w / 2 - 40} {y + 60}, {x + w / 2 - 40} {y + h - 72}",
+               f"M{x + w - 126} {y + 46} C {x + w - 160} {y + 46}, {x + w / 2 + 40} {y + 60}, {x + w / 2 + 40} {y + h - 72}"):
+        links += (f'<path d="{d_}" stroke="{p["bright"]}" stroke-width="2" stroke-dasharray="4 7">'
+                  f'<animate attributeName="stroke-dashoffset" values="0;-22" dur="1.2s" {LOOP}/></path>')
+    return links + a + b + c
+
+
+def motif_nudar(x, y, w, h):
+    """The Nudar mark beside the three things it covers."""
+    p = P
+    cx, cy = x + 92, y + h / 2
+    spokes = "".join(f'<line x1="{cx}" y1="{cy - 34}" x2="{cx}" y2="{cy + 34}" stroke="{p['bright']}" stroke-width="11" stroke-linecap="round" transform="rotate({a} {cx} {cy})"/>'
+                     for a in (0, 60, 120))
+    out = [f'<g filter="url(#glow)">{spokes}<animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="16s" {LOOP}/></g>']
+    for i, word in enumerate(("AI", "MARKETING", "DESIGN")):
+        wy = y + 46 + i * 30
+        out.append(f'<circle cx="{x + 186}" cy="{wy - 5}" r="4" fill="{p["light"]}">'
+                   f'<animate attributeName="opacity" values="1;.2;1" dur="2.4s" begin="{i * .8:.1f}s" {LOOP}/></circle>'
+                   f'<text x="{x + 200}" y="{wy}" class="m" font-size="15" letter-spacing="2.5" fill="{p["text"]}">{word}</text>')
+    return "".join(out)
+
+
+def motif_astro(x, y, w, h):
+    """A ringed planet, an orbiting moon and twinkling stars."""
+    p = P
+    cx, cy = x + w / 2, y + h / 2
+    rnd = random.Random(11)
+    stars = "".join(f'<circle cx="{x + rnd.uniform(14, w - 14):.0f}" cy="{y + rnd.uniform(10, h - 10):.0f}" r="{rnd.uniform(.8, 2):.1f}" fill="#FFFFFF">'
+                    f'<animate attributeName="opacity" values=".2;1;.2" dur="{rnd.uniform(1.5, 4):.1f}s" {LOOP}/></circle>' for _ in range(22))
+    orbit = f"M{cx - 92} {cy} a 92 30 0 1 0 184 0 a 92 30 0 1 0 -184 0"
+    return (stars +
+            f'<path d="{orbit}" stroke="{p["light"]}" stroke-opacity=".25" stroke-width="1.5" transform="rotate(-14 {cx} {cy})"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="34" fill="url(#accent)" filter="url(#glow)"/>'
+            f'<ellipse cx="{cx}" cy="{cy}" rx="54" ry="12" stroke="{p["light"]}" stroke-width="3" transform="rotate(-14 {cx} {cy})"/>'
+            f'<circle r="6" fill="{p["text"]}"><animateMotion dur="7s" {LOOP} path="{orbit}"/></circle>'
+            f'<line x1="{x + 40}" y1="{y + 20}" x2="{x + 70}" y2="{y + 32}" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0">'
+            f'<animate attributeName="opacity" values="0;0;.9;0" keyTimes="0;.8;.88;1" dur="6s" {LOOP}/>'
+            f'<animateTransform attributeName="transform" type="translate" values="0 0;0 0;60 24;90 36" keyTimes="0;.8;.92;1" dur="6s" {LOOP}/></line>')
+
+
+MOTIFS = {"humanize": motif_humanize, "water": motif_water, "sql": motif_sql, "nudar": motif_nudar, "astro": motif_astro}
+
+
+def project_card(d, proj, i):
+    """One clickable project card: animated thumbnail on top, short text below."""
+    p = P
+    w, h = 400, 390
+    meta = proj["meta"]
+    repo = next((r for r in d["repos"] if r["name"] == proj.get("repo")), None)
+    if repo and repo["stars"]:
+        meta += f" · ★ {compact(repo['stars'])}"
+    title = wrap(proj["title"], 20, 2)
+    tl = 244 + 34 * (len(title) - 1)
+    desc = wrap(proj["desc"], 34, 2)
+    per = 2 * (w - 4 + h - 4)
+    body = f"""<defs>
+<linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{p['bg1']}"/><stop offset="1" stop-color="{p['bg1b']}"/></linearGradient>
+<linearGradient id="thumb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{p['bg1b']}"/><stop offset="1" stop-color="{p['bg0']}"/></linearGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{p['light']}"/><stop offset="1" stop-color="{p['bright']}"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{p['light']}" stop-opacity="0"/><stop offset=".5" stop-color="{p['light']}" stop-opacity=".5"/><stop offset="1" stop-color="{p['light']}" stop-opacity="0"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".22"/><stop offset=".4" stop-color="#FFFFFF" stop-opacity=".05"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".12"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<clipPath id="tc"><rect x="16" y="16" width="{w - 32}" height="160" rx="14"/></clipPath>
+</defs>
+<rect x="2" y="2" width="{w - 4}" height="{h - 4}" rx="22" fill="url(#panel)" stroke="{p['line']}" stroke-width="1.5"/>
+<rect x="2.75" y="2.75" width="{w - 5.5}" height="{h - 5.5}" rx="21.5" stroke="url(#glass)"/>
+<rect x="2" y="2" width="{w - 4}" height="{h - 4}" rx="22" stroke="{p['light']}" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="90 {per - 90}" filter="url(#glow)">
+  <animate attributeName="stroke-dashoffset" values="{per};0" dur="7s" begin="{i * 1.4:.1f}s" {LOOP}/>
 </rect>
-<text x="{x + 28}" y="{y + 42}" class="m" font-size="14" letter-spacing="2" fill="{p['light']}">◆ {kind}</text>
-{title_svg}
-{desc_svg}
-{''.join(tag_svg)}
-<text x="{x + 28}" y="{y + ch - 24}" class="m" font-size="15" fill="{p['dim']}">{esc(foot)}</text>
-{ring(x + cw - 92, y + 112, rg[0], rg[1], rg[2], i)}""")
-    body = f"""{frame(H, stamp)}
-<text x="54" y="82" class="m" font-size="19" letter-spacing="2" fill="{p['light']}">PROJECTS.LOG</text>
-<text x="252" y="82" class="m" font-size="17" fill="{p['dim']}">@{esc(d['user']['login'])} ~ landmarks</text>
-<text x="{W - 54}" y="82" text-anchor="end" class="m" font-size="17" fill="{p['muted']}">{len(items)} projects</text>
-<rect x="54" y="104" width="{W - 108}" height="1.5" fill="{p['line']}"/>
-<rect x="54" y="104" width="160" height="1.5" fill="{p['light']}" filter="url(#glow)">
-  <animate attributeName="x" values="54;{W - 214};54" dur="8s" {LOOP}/>
-</rect>
-{''.join(cards)}"""
-    return svg(H, body, "Featured projects: " + ", ".join(it[1] for it in items))
+<rect x="16" y="16" width="{w - 32}" height="160" rx="14" fill="url(#thumb)" stroke="{p['line']}"/>
+<g clip-path="url(#tc)">{MOTIFS[proj['motif']](16, 16, w - 32, 160)}</g>
+<text x="28" y="208" class="m" font-size="13" letter-spacing="2" fill="{p['light']}">◆ {esc(proj['kind'])}</text>
+{''.join(f'<text x="26" y="{244 + j * 34}" class="s" font-size="29" font-weight="800" fill="{p["text"]}">{esc(t)}</text>' for j, t in enumerate(title))}
+{''.join(f'<text x="28" y="{tl + 32 + j * 24}" class="s" font-size="18" fill="{p["muted"]}">{esc(t)}</text>' for j, t in enumerate(desc))}
+<text x="28" y="{h - 26}" class="m" font-size="14" fill="{p['dim']}">{esc(meta)}</text>"""
+    return card_svg(w, h, body, f"{proj['title']}: {proj['desc']}")
+
+
+def projects(d):
+    return {f"project-{pr['slug']}.svg": project_card(d, pr, i) for i, pr in enumerate(PROJECTS)}
 
 
 # ----------------------------------------------------------------- visit ---
@@ -638,8 +670,8 @@ def main():
         "header.svg": header(d, st, stamp),
         "city.svg": city(d, st, stamp),
         "signal.svg": signal(d, st, stamp),
-        "landmarks.svg": landmarks(d, stamp),
         "visit.svg": visit(d, stamp),
+        **projects(d),
     }
     for name, content in cards.items():
         with open(os.path.join(a.out, name), "w", encoding="utf-8") as f:
