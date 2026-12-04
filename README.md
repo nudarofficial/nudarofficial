@@ -21,8 +21,9 @@ On GitHub, that means <b>machine learning in Python</b>, <b>SQL databases</b> an
 
 ## Landmarks · Featured projects
 
-<img src="./assets/landmarks.svg" alt="Featured projects: Water Quality Classifier, Student Performance Early-Warning SQL, Nudar Official and Astrovenx" width="100%" />
+<img src="./assets/landmarks.svg" alt="Featured projects: humanize in the spotlight, then Water Quality Classifier, Student Performance Early-Warning SQL, Nudar Official and Astrovenx" width="100%" />
 
+- **[humanize](https://github.com/nudarofficial/humanize)**: *strips the AI tells out of a draft and keeps every fact.* AI drafts give themselves away with stock phrases like "plays a pivotal role" and "serves as a testament". humanize is a Claude Agent Skill that rewrites them into plain, natural writing without touching a single fact, number or name, and it can review a draft and point to the exact phrases that read as machine-made. Built on Wikipedia's *Signs of AI writing* guide, it adds its own Arabic pattern list that English-only humanizers miss, plus a dependency-free Python checker. [Project page](https://nudarofficial.github.io/humanize/)
 - **[Water Quality Classifier](https://github.com/nudarofficial/water-quality-classifier)**: a Python machine learning project. A Gaussian Naive Bayes model built with scikit-learn classifies water samples as Safe or Not Safe from pH, turbidity and TDS, with tests run by GitHub Actions. It uses a small synthetic, rule-labelled dataset.
 - **[Student Performance Early-Warning SQL](https://github.com/nudarofficial/student-performance-early-warning-sql)**: a normalized MySQL database of student grades and attendance. A rule-based SQL label flags at-risk students. Includes 14 documented queries, an XML export and an optional PHP viewer, all on fictional sample data.
 - **[Nudar Official](https://www.instagram.com/nudarofficial)**: tools, ideas and lessons on AI, marketing and design, on Instagram and TikTok.
