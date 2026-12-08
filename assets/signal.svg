@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="Profile stats: 102 contributions, 4 original repositories, 8 active days, longest streak 3 days" fill="none">
-<title>Profile stats: 102 contributions, 4 original repositories, 8 active days, longest streak 3 days</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="Profile stats: 108 contributions, 4 original repositories, 9 active days, longest streak 4 days" fill="none">
+<title>Profile stats: 108 contributions, 4 original repositories, 9 active days, longest streak 4 days</title>
 <style>.s{font-family:'Segoe UI', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif}.m{font-family:'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace}</style>
 <defs>
 <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080D1C"/><stop offset=".55" stop-color="#080D1C"/><stop offset="1" stop-color="#0E1A44"/></linearGradient>
@@ -20,7 +20,7 @@
 <rect x="18" y="18" width="1164" height="324" rx="22" fill="url(#panel)"/>
 <rect x="18" y="18" width="1164" height="324" rx="22" fill="url(#corner)"/>
 <rect x="18.75" y="18.75" width="1162.5" height="322.5" rx="21.5" stroke="url(#glass)" stroke-width="1.5"/>
-<text x="1156" y="324" text-anchor="end" class="m" font-size="13" fill="#5D6788">updated 7 Dec 2026</text>
+<text x="1156" y="324" text-anchor="end" class="m" font-size="13" fill="#5D6788">updated 8 Dec 2026</text>
 <text x="54" y="92" class="s" font-size="36" font-weight="800" fill="#E8E8E8">Profile Signal</text>
 <text x="56" y="124" class="m" font-size="18" fill="#8FA8FF">Live GitHub stats · refreshed daily</text>
 <text x="1090" y="90" text-anchor="end" class="m" font-size="15" letter-spacing="2" fill="#8FA8FF">LIVE
@@ -35,10 +35,10 @@
 <rect x="54.75" y="148.75" width="256.5" height="138.5" rx="17.5" stroke="url(#glass)"/>
 <text x="76" y="186" class="m" font-size="15" letter-spacing="1.5" fill="#9AA3BC">CONTRIBUTIONS</text>
 <text x="290" y="186" text-anchor="end" class="m" font-size="14" fill="#5D6788">/ 250</text>
-<text x="76" y="242" class="s" font-size="50" font-weight="800" fill="#8FA8FF">102</text>
+<text x="76" y="242" class="s" font-size="50" font-weight="800" fill="#8FA8FF">108</text>
 <rect x="76" y="260" width="214" height="10" rx="5" fill="#1E2A52"/>
-<rect x="76" y="260" width="87.3" height="10" rx="5" fill="#8FA8FF" filter="url(#glow)">
-  <animate attributeName="width" values="0;87.3;87.3;87.3" keyTimes="0;.3;.9;1" dur="6s" begin="0.0s" repeatCount="indefinite"/>
+<rect x="76" y="260" width="92.4" height="10" rx="5" fill="#8FA8FF" filter="url(#glow)">
+  <animate attributeName="width" values="0;92.4;92.4;92.4" keyTimes="0;.3;.9;1" dur="6s" begin="0.0s" repeatCount="indefinite"/>
   <animate attributeName="opacity" values="1;.55;1" dur="1.8s" repeatCount="indefinite"/>
 </rect><rect x="334" y="148" width="258" height="140" rx="18" fill="#0F1630" stroke="#1E2A52" stroke-width="1.5"/>
 <rect x="334.75" y="148.75" width="256.5" height="138.5" rx="17.5" stroke="url(#glass)"/>
@@ -53,7 +53,7 @@
 <rect x="614.75" y="148.75" width="256.5" height="138.5" rx="17.5" stroke="url(#glass)"/>
 <text x="636" y="186" class="m" font-size="15" letter-spacing="1.5" fill="#9AA3BC">ACTIVE DAYS</text>
 <text x="850" y="186" text-anchor="end" class="m" font-size="14" fill="#5D6788">/ 365</text>
-<text x="636" y="242" class="s" font-size="50" font-weight="800" fill="#2F5BFF">8</text>
+<text x="636" y="242" class="s" font-size="50" font-weight="800" fill="#2F5BFF">9</text>
 <rect x="636" y="260" width="214" height="10" rx="5" fill="#1E2A52"/>
 <rect x="636" y="260" width="8.6" height="10" rx="5" fill="#2F5BFF" filter="url(#glow)">
   <animate attributeName="width" values="0;8.6;8.6;8.6" keyTimes="0;.3;.9;1" dur="6s" begin="0.6s" repeatCount="indefinite"/>
@@ -62,10 +62,10 @@
 <rect x="894.75" y="148.75" width="256.5" height="138.5" rx="17.5" stroke="url(#glass)"/>
 <text x="916" y="186" class="m" font-size="15" letter-spacing="1.5" fill="#9AA3BC">LONGEST STREAK</text>
 <text x="1130" y="186" text-anchor="end" class="m" font-size="14" fill="#5D6788">/ 5d</text>
-<text x="916" y="242" class="s" font-size="50" font-weight="800" fill="#E8E8E8">3d</text>
+<text x="916" y="242" class="s" font-size="50" font-weight="800" fill="#E8E8E8">4d</text>
 <rect x="916" y="260" width="214" height="10" rx="5" fill="#1E2A52"/>
-<rect x="916" y="260" width="128.4" height="10" rx="5" fill="#E8E8E8" filter="url(#glow)">
-  <animate attributeName="width" values="0;128.4;128.4;128.4" keyTimes="0;.3;.9;1" dur="6s" begin="0.9s" repeatCount="indefinite"/>
+<rect x="916" y="260" width="171.2" height="10" rx="5" fill="#E8E8E8" filter="url(#glow)">
+  <animate attributeName="width" values="0;171.2;171.2;171.2" keyTimes="0;.3;.9;1" dur="6s" begin="0.9s" repeatCount="indefinite"/>
   <animate attributeName="opacity" values="1;.55;1" dur="1.8s" repeatCount="indefinite"/>
 </rect>
 </svg>
