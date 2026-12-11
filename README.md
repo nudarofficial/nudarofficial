@@ -6,7 +6,12 @@
 
 <p align="center">
 I'm Mohamed Hadj. Through <b>Nudar</b>, I build across <b>artificial intelligence</b>, <b>marketing</b>, <b>design</b> and <b>technology</b>.<br>
-On GitHub, that means <b>machine learning in Python</b>, <b>SQL databases</b> and <b>data analysis</b>.
+On GitHub, I publish open tools like <b>Humanize</b>, plus projects in <b>machine learning</b>, <b>SQL databases</b> and <b>data analysis</b>.
+</p>
+
+<p align="center">
+<b>Start here:</b> <a href="https://github.com/nudarofficial/humanize">Humanize</a>, an open Agent Skill that rewrites AI-generated text so it reads naturally and keeps every fact.<br>
+<code>npx skills add nudarofficial/humanize</code>
 </p>
 
 ## The city I built this year · GitHub activity
