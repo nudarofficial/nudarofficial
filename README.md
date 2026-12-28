@@ -27,7 +27,7 @@ On GitHub, I publish open tools like <b>Humanize</b>, plus projects in <b>machin
 ## Landmarks · Featured projects
 
 <p align="center">
-<a href="https://github.com/nudarofficial/humanize"><img src="./assets/project-humanize.svg" width="32%" alt="humanize: turns robotic AI text into natural writing, every fact intact" /></a>
+<a href="https://github.com/nudarofficial/humanize"><img src="./assets/project-humanize.svg" width="32%" alt="Humanize: turns robotic AI text into natural writing, every fact intact" /></a>
 <a href="https://github.com/nudarofficial/water-quality-classifier"><img src="./assets/project-water-quality-classifier.svg" width="32%" alt="Water Quality Classifier: machine learning model that rates water Safe or Not Safe" /></a>
 <a href="https://github.com/nudarofficial/student-performance-early-warning-sql"><img src="./assets/project-student-performance-early-warning-sql.svg" width="32%" alt="Student Performance Early-Warning SQL: MySQL database that flags at-risk students early" /></a>
 </p>
