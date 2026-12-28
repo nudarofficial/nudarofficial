@@ -27,9 +27,9 @@ STACK = ["Python", "SQL", "Machine Learning", "Data Analysis", "Design"]
 # Project cards, in README order. Descriptions come from each project's own
 # README or channel. "repo" adds a live star count when there is one.
 PROJECTS = [
-    {"slug": "humanize", "kind": "BUILD · REPO", "title": "humanize", "repo": "humanize", "motif": "humanize",
+    {"slug": "humanize", "kind": "BUILD · REPO", "title": "Humanize", "repo": "humanize", "motif": "humanize",
      "desc": "Turns robotic AI text into natural writing, every fact intact.",
-     "meta": "Claude Skill · English + Arabic"},
+     "meta": "Agent Skill · EN, ES, ZH"},
     {"slug": "water-quality-classifier", "kind": "BUILD · REPO", "title": "Water Quality Classifier",
      "repo": "water-quality-classifier", "motif": "water",
      "desc": "Machine learning model that rates water Safe or Not Safe.",
